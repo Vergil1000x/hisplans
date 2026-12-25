@@ -5,6 +5,7 @@
   "description": "A minimalist daily encouragement and Bible verse gift site.",
   "type": "module",
   "scripts": {
+    "build": "node scripts/detect-bg.js",
     "dev": "vercel dev"
   },
   "engines": {

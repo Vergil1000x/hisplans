@@ -3,13 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A quiet daily reflection and Scripture note."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%231b1b1a'/%3E%3Ccircle cx='22' cy='10' r='2.5' fill='%23d97a5a'/%3E%3C/svg%3E"
+    />
     <title>His Plans</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap"
       rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap"
+      />
+    </noscript>
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -50,7 +67,7 @@
         </div>
 
         <!-- Content smoothly rises right underneath inside the SAME flow div -->
-        <div class="reveal-wrap" aria-hidden="true" id="revealWrap">
+        <div class="reveal-wrap" aria-hidden="true" inert id="revealWrap">
           <div class="reveal-inner">
             <div class="bracket-frame">
               <div class="entry" id="birthdayBanner" hidden>

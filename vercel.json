@@ -1,4 +1,6 @@
 {
   "version": 2,
-  "cleanUrls": true
+  "cleanUrls": true,
+  "buildCommand": "node scripts/detect-bg.js",
+  "outputDirectory": "public"
 }

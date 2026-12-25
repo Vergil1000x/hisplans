@@ -14,28 +14,25 @@ const dayPill = document.getElementById('dayPill');
 const spelledDate = document.getElementById('spelledDate');
 
 const DEFAULT_BTN_TEXT = btnLabel.textContent.trim();
-const BG_EXTENSIONS = ['webp', 'avif', 'jpg', 'jpeg', 'png', 'gif', 'svg', 'bmp'];
 let cachedData = null;
 
-// Automatically detect background_img.<ext> in public/ and fall back to white if none exists
-function loadOptionalBackground() {
-  let index = 0;
+// Read build-time detected background image config (zero 404 console errors)
+async function loadOptionalBackground() {
+  try {
+    const res = await fetch('./bg-config.json', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const { url } = await res.json();
+    if (!url) return;
 
-  function tryNext() {
-    if (index >= BG_EXTENSIONS.length) return;
-    const ext = BG_EXTENSIONS[index++];
-    const url = `./background_img.${ext}`;
     const img = new Image();
-
     img.onload = () => {
       bgLayer.style.backgroundImage = `url('${url}')`;
       bgLayer.classList.add('has-image');
     };
-    img.onerror = tryNext;
     img.src = url;
+  } catch {
+    // Keep clean white fallback
   }
-
-  tryNext();
 }
 
 function hydrateJakartaIndices() {
@@ -77,6 +74,7 @@ function renderNote(data) {
     birthdayBanner.hidden = true;
   }
 
+  revealWrap.inert = false;
   revealWrap.setAttribute('aria-hidden', 'false');
   document.body.classList.add('revealed');
 }
@@ -116,6 +114,7 @@ revealBtn.addEventListener('click', async () => {
 closeBtn.addEventListener('click', () => {
   document.body.classList.remove('revealed');
   revealWrap.setAttribute('aria-hidden', 'true');
+  revealWrap.inert = true;
 });
 
 hydrateJakartaIndices();
