@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>His Plans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@300;400&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
+    <div class="axis-vertical" aria-hidden="true">
+      <span class="dot-end dot-top"></span>
+      <span class="dot-end dot-bottom"></span>
+    </div>
+
+    <span class="corner-date" id="cornerDate" aria-hidden="true">-- · --</span>
+
+    <main class="stage" aria-live="polite">
+      <section class="flow">
+        <div class="node-header">
+          <span class="day-pill" id="dayPill">00</span>
+          <span class="axis-horizontal" aria-hidden="true"></span>
+        </div>
+
+        <div class="title-block">
+          <p class="kicker">selah</p>
+          <h1 class="brand">
+            <span class="brand-sans">HIS</span>
+            <span class="brand-serif">plans</span>
+          </h1>
+          <p class="sub-line" id="spelledDate"></p>
+        </div>
+
+        <!-- Button smoothly collapses out when clicked -->
+        <div class="trigger-wrap">
+          <div class="trigger-inner">
+            <button type="button" class="reveal-btn" id="revealBtn">
+              <span class="accent-dot" aria-hidden="true"></span>
+              <span id="btnLabel">See what plans Jesus has for you today</span>
+            </button>
+            <p class="error-text" id="errorText" hidden></p>
+          </div>
+        </div>
+
+        <!-- Content smoothly rises right underneath inside the SAME flow div -->
+        <div class="reveal-wrap" aria-hidden="true" id="revealWrap">
+          <div class="reveal-inner">
+            <div class="bracket-frame">
+              <div class="entry" id="birthdayBanner" hidden>
+                <div class="entry-meta">
+                  <span class="entry-dot birthday-dot" aria-hidden="true"></span>
+                  <span class="entry-index">26 / 12</span>
+                </div>
+                <div class="entry-body">
+                  <p class="birthday-heading">Happy Birthday, Theresia Fitri Ratna Cempaka</p>
+                  <p class="birthday-note" id="birthdayNote"></p>
+                </div>
+              </div>
+
+              <div class="entry">
+                <div class="entry-meta">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <span class="entry-index">01 / note</span>
+                </div>
+                <div class="entry-body">
+                  <p class="devotional-message" id="devotionalMessage"></p>
+                </div>
+              </div>
+
+              <div class="entry">
+                <div class="entry-meta">
+                  <span class="entry-dot" aria-hidden="true"></span>
+                  <span class="entry-index">02 / word</span>
+                </div>
+                <div class="entry-body">
+                  <blockquote class="verse-block">
+                    <p class="verse-text" id="verseText"></p>
+                    <cite class="verse-ref" id="verseRef"></cite>
+                  </blockquote>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="close-btn" id="closeBtn">← back</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <span class="corner-footer" aria-hidden="true">for theresia</span>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
