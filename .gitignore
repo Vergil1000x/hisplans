@@ -4,3 +4,4 @@
 node_modules
 .vercel
 .DS_Store
+process.env.GEMINI_API_KEY
